@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+map_core = { path = "crates/map_core" }
+kv3 = { path = "crates/kv3" }
+blockout = { path = "crates/blockout" }
+vmap_export = { path = "crates/vmap_export" }
+cs2_assets = { path = "crates/cs2_assets" }
+procgen = { path = "crates/procgen" }
+
+serde = { version = "1", features = ["derive"] }
+ron = "0.12"
+thiserror = "2"
+glam = { version = "0.33", features = ["serde"] }
+bevy = "0.20"
+bevy_egui = "0.43"
+
+# Bevy is slow in debug builds; optimize dependencies but keep our code fast to compile.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

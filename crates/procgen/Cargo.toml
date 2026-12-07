@@ -1,0 +1,8 @@
+[package]
+name = "procgen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+map_core.workspace = true
